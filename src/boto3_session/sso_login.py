@@ -493,8 +493,8 @@ class _OAuthCallbackHandler(BaseHTTPRequestHandler):
         self._fetcher = fetcher
         super().__init__(request, client_address, server)
 
-    def log_message(self, format_string: str, *args: object) -> None:
-        LOG.debug(format_string, *args)
+    def log_message(self, format: str, *args: object) -> None:  # noqa: A002
+        LOG.debug(format, *args)
 
     def do_GET(self) -> None:
         self.send_response(200)

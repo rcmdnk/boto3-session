@@ -82,7 +82,7 @@ class Session:
         except SSOLoginError as exc:
             message = f'SSO login failed: {exc}'
             raise RuntimeError(message) from exc
-        except Exception as err:  # noqa: BLE001 - fallback must handle any failure
+        except Exception as err:
             LOG.debug(
                 'Custom SSO login failed (%s), attempting aws CLI fallback.',
                 err,
